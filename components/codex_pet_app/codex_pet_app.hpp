@@ -19,13 +19,16 @@ protected:
 
 private:
     void drawFrame(void);
+    bool setPage(int page, const char *source);
+    bool handleTouchZone(int x, const char *source);
     static void timerCallback(lv_timer_t *timer);
-    static void gestureCallback(lv_event_t *event);
+    static void touchCallback(lv_event_t *event);
 
     static CodexPetApp *_instance;
     lv_draw_buf_t *_draw_buf;
     lv_obj_t *_canvas;
-    int _pattern_index;
+    lv_timer_t *_timer;
+    int _page_index;
 };
 
 } // namespace esp_brookesia::apps

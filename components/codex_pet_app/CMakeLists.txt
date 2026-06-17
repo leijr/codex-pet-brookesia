@@ -1,7 +1,7 @@
 idf_component_register(
-    SRCS "codex_pet_app.cpp"
+    SRCS "codex_pet_app.cpp" "tesla_can.cpp"
     INCLUDE_DIRS "."
-    REQUIRES brookesia_core esp_http_client esp_wifi esp_netif esp_event nvs_flash
+    REQUIRES brookesia_core driver esp_timer
     WHOLE_ARCHIVE
 )
 

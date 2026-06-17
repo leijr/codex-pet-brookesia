@@ -20,13 +20,16 @@ using namespace esp_brookesia::gui;
 using namespace esp_brookesia::systems::phone;
 
 constexpr bool EXAMPLE_SHOW_MEM_INFO = false;
-constexpr const char *CODEX_PET_APP_NAME = "Codex Pet";
+constexpr const char *TESLA_DISPLAY_APP_NAME = "Tesla Display";
 
 extern "C" void app_main(void)
 {
     ESP_UTILS_LOGI("Display ESP-Brookesia phone demo");
     ESP_UTILS_CHECK_NULL_EXIT(bsp_display_start(), "Start display failed");
+    vTaskDelay(pdMS_TO_TICKS(50));
+    ESP_UTILS_CHECK_ERROR_EXIT(bsp_display_lock(1000), "Lock display before backlight failed");
     ESP_UTILS_CHECK_ERROR_EXIT(bsp_display_backlight_on(), "Turn on display backlight failed");
+    bsp_display_unlock();
     vTaskDelay(pdMS_TO_TICKS(150));
 
     /* Configure GUI lock */
@@ -58,7 +61,7 @@ extern "C" void app_main(void)
         ESP_UTILS_CHECK_FALSE_EXIT(phone->installAppFromRegistry(inited_apps), "Install app registry failed");
 
         for (auto &[name, app] : inited_apps) {
-            if ((name == CODEX_PET_APP_NAME) && (app != nullptr) &&
+            if ((name == TESLA_DISPLAY_APP_NAME) && (app != nullptr) &&
                     (app->getId() >= systems::base::App::APP_ID_MIN)) {
                 systems::base::Context::AppEventData event = {
                     .id = app->getId(),
@@ -66,7 +69,7 @@ extern "C" void app_main(void)
                     .data = nullptr,
                 };
                 ESP_UTILS_LOGI("Auto start app: %s (id: %d)", name.c_str(), app->getId());
-                ESP_UTILS_CHECK_FALSE_EXIT(phone->sendAppEvent(&event), "Start Codex Pet app failed");
+                ESP_UTILS_CHECK_FALSE_EXIT(phone->sendAppEvent(&event), "Start Tesla Display app failed");
                 break;
             }
         }
